@@ -1029,3 +1029,50 @@ checkoutBackdrop.addEventListener("click", (e) => {
 // Initial Render
 renderFeatured();
 renderCart();
+
+
+// ==========================================
+// 7. Welcome Taste-Finder Popup (Once per session, Salla-compatible)
+// ==========================================
+const welcomeBackdrop = document.getElementById("welcomeBackdrop");
+const closeWelcomeBtn = document.getElementById("closeWelcomeBtn");
+const welcomeStartFinderBtn = document.getElementById("welcomeStartFinderBtn");
+const welcomeBrowseBtn = document.getElementById("welcomeBrowseBtn");
+
+function closeWelcome() {
+  if (!welcomeBackdrop) return;
+  welcomeBackdrop.hidden = true;
+  document.body.style.overflow = "";
+  try {
+    sessionStorage.setItem("salman_welcome_seen", "1");
+  } catch (_) {}
+}
+
+if (welcomeBackdrop) {
+  closeWelcomeBtn?.addEventListener("click", closeWelcome);
+  welcomeBrowseBtn?.addEventListener("click", closeWelcome);
+  welcomeStartFinderBtn?.addEventListener("click", () => {
+    closeWelcome();
+    openFinder();
+  });
+  welcomeBackdrop.addEventListener("click", (e) => {
+    if (e.target === welcomeBackdrop) closeWelcome();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !welcomeBackdrop.hidden) closeWelcome();
+  });
+
+  let alreadySeen = false;
+  try {
+    alreadySeen = sessionStorage.getItem("salman_welcome_seen") === "1";
+  } catch (_) {}
+
+  if (!alreadySeen) {
+    setTimeout(() => {
+      if (finderBackdrop.hidden && pdpBackdrop.hidden && cartBackdrop.hidden) {
+        welcomeBackdrop.hidden = false;
+        document.body.style.overflow = "hidden";
+      }
+    }, 600);
+  }
+}

@@ -2706,3 +2706,65 @@ textarea:focus-visible {
     font-size: 0.7rem;
   }
 }
+
+
+/* Welcome Taste-Finder Modal */
+.welcome-modal {
+  width: min(440px, 100%);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(24, 18, 14, 0.22);
+}
+
+.welcome-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.welcome-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #8f6d45;
+}
+
+.welcome-body {
+  padding: 24px 22px 22px;
+  text-align: start;
+}
+
+.welcome-body h2 {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.welcome-text {
+  margin: 0 0 22px;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.welcome-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .welcome-modal {
+    border-radius: 20px 20px 0 0;
+  }
+
+  .welcome-body {
+    padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
+  }
+}
