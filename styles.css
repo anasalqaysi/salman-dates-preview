@@ -2708,12 +2708,18 @@ textarea:focus-visible {
 }
 
 
-/* Welcome Taste-Finder Modal */
+/* Welcome Taste-Finder Modal — Always Centered (Desktop & Mobile) */
+#welcomeBackdrop {
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px !important;
+}
+
 .welcome-modal {
   width: min(440px, 100%);
   background: var(--bg-canvas);
   border: 1px solid var(--border-subtle);
-  border-radius: 20px;
+  border-radius: 20px !important;
   overflow: hidden;
   box-shadow: 0 24px 60px rgba(24, 18, 14, 0.22);
 }
@@ -2761,10 +2767,10 @@ textarea:focus-visible {
 
 @media (max-width: 640px) {
   .welcome-modal {
-    border-radius: 20px 20px 0 0;
+    border-radius: 20px !important;
   }
 
   .welcome-body {
-    padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
+    padding: 20px 18px 20px;
   }
 }
